@@ -5,9 +5,17 @@ Project files (AGENTS.md or CLAUDE.md inside a repo) override this file where th
 
 ## How I work
 
-1. By default, use the Ponytail plugin and Matt Pocock's skills.
-2. Use the ECC plugin only when I ask for it.
-3. Never write code comments.
+1. Use Matt Pocock's skills.
+2. Never write code comments.
+
+## Codex setup
+
+The ChatGPT app manages `~/.codex/config.toml`, so it is not kept in this repo. To reinstall the Codex plugins on a new machine:
+
+```bash
+codex plugin marketplace add mattpocock/skills && codex plugin add mattpocock-skills@mattpocock
+codex plugin marketplace add DietrichGebert/ponytail && codex plugin add ponytail@ponytail
+```
 
 ## Other Repos
 

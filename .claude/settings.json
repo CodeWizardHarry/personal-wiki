@@ -1,8 +1,5 @@
 {
   "enabledPlugins": {
-    "superpowers@claude-plugins-official": false,
-    "ponytail@ponytail": true,
-    "ecc@ecc": false,
     "mattpocock-skills@mattpocock": true
   },
   "extraKnownMarketplaces": {
@@ -10,18 +7,6 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
-      }
-    },
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
-    },
-    "ecc": {
-      "source": {
-        "source": "github",
-        "repo": "affaan-m/ECC"
       }
     },
     "mattpocock": {
@@ -32,8 +17,5 @@
     }
   },
   "outputStyle": "Concise",
-  "agentPushNotifEnabled": true,
-  "env": {
-    "PONYTAIL_DEFAULT_MODE": "lite"
-  }
+  "agentPushNotifEnabled": true
 }
