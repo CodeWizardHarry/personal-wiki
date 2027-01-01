@@ -30,6 +30,35 @@ Tell the user the areas in a short list, then start without waiting for approval
 
 ## 2. Run the sub-agents in parallel
 
+### Use the deep research skill for evidence gathering
+
+If Claude's `deep-research` skill is listed in this session (it may appear as `anthropic-skills:deep-research`), load it with the Skill tool before launching anything, and use its research method for this step. If it is not listed or fails to load, skip this subsection and use the brief below on its own.
+
+This skill stays in charge. Where the two conflict, follow this one:
+
+| Deep research step | What to do |
+|---|---|
+| 1. Follow-up questions | Skip. The Inputs section above decides when to ask. |
+| 2. Title and directories | Create only `research_notes/{research title}/`, in a temporary or scratch directory outside the wiki. Do not create `reports/`. |
+| 3. Number of sub-agents | Skip. Use the number and areas already set in step 1 above. |
+| 4. Research sub-agents | Follow, using its prompt format with the additions below. |
+| 5. One additional round | Follow, at most once. It replaces the retry described at the end of this section. |
+| 6. Report writer | Skip. The parent agent synthesises and writes the report. |
+| 7. Delivery | Skip. Use steps 5 and 6 of this skill. |
+
+Its rule that the coordinator never researches or writes files does not apply here: the parent must read the notes, check key sources and build the HTML.
+
+In each sub-agent's prompt:
+
+- replace `{path_to_skill}` with the deep research skill's base directory, as shown when it loads in this session; never reuse a path from an earlier one
+- keep the instruction to read `references/researcher.md` first, and give an absolute path for its notes file
+- include everything in the brief below, except the return format and the instruction not to write files: its notes go in the assigned file, in the `researcher.md` structure
+- ask it to add the publication date, if known, and confidence (high, medium or low) to each cited finding, and to record conflicts between sources beside the finding concerned, because the report needs all three
+
+When the sub-agents finish, check that every notes file exists and read them all in full before synthesising. The summaries they return are not a substitute.
+
+### Brief for each sub-agent
+
 Launch all of them at the same time. They start with no knowledge of this conversation, so give each one:
 
 - the overall topic and why the user is asking
@@ -44,7 +73,7 @@ Ask each to prefer primary sources (official documentation, engineering blogs, p
 - **Disagreements**: where sources conflict
 - **Gaps**: what could not be established
 
-If a sub-agent fails or returns thin results, retry it once with a narrower brief. If it still falls short, cover the gap yourself or record it in the report.
+If a sub-agent fails or returns thin results, retry it once with a narrower brief (with deep research, this is its one additional round). If it still falls short, cover the gap yourself or record it in the report.
 
 ## 3. Synthesise as the parent
 
@@ -85,4 +114,4 @@ Keep the writing polished and professional, in British English. Make the page re
 
 ## 6. Report back
 
-Reply with the saved location, the three to five most important findings, and any significant gap. Leave the detail in the report.
+Reply with the saved location, the three to five most important findings, and any significant gap. Leave the detail in the report. If the deep research skill was unavailable and the standard brief was used instead, say so in one line.
