@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Software factory approaches</title>
+<meta name="claude:search" content="Research report comparing five ways to set up an automated software factory with AI coding agents: Fabro, Gas City, Symphony, Foreman and Trycycle. Readers compare stages, filter a table, and copy set-up briefs that Claude can follow. White page with a teal coverage table. Also known as a dark factory or agent orchestration guide.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9eeee);--soft:light-dark(#525a60,#a7b3b5);--line:light-dark(#d3d8da,#2c3a3d);--teal:light-dark(#0b5d63,#7fd0d3);--fill:light-dark(#0b5d63,#1c7a80);--half:light-dark(#cfe3e3,#20393c);--none:light-dark(#f3f4f4,#141d1f);--hot:light-dark(#a8321a,#ff9b82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.12;margin:0 0 .6em;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:18px;margin:0 0 .4em;line-height:1.3}
+p,li{max-width:70ch}p{margin:0 0 1em}ul,ol{padding-inline-start:1.25em;margin:0 0 1em}li{margin-bottom:.45em}a{color:var(--teal);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.band+.band{border-top:1px solid var(--line)}
+.soft{color:var(--soft)}.small{font-size:14px}pre,.scroll{overflow-x:auto}code{font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:start;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}thead th{font-weight:600;vertical-align:bottom}
+button,select{font:600 15px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--teal);border-radius:4px;background:var(--bg);color:var(--teal);cursor:pointer}select{font-size:16px}button.main{background:var(--fill);border-color:var(--fill);color:#fff}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.cov{min-width:600px;table-layout:fixed;font-size:14px}.cov th,.cov td{padding:10px 8px;border:2px solid var(--bg)}.cov .name{width:30%;text-align:start;font-weight:400;padding-inline-start:0;background:var(--bg)}.cov thead th:not(.name){font-weight:600;text-align:center}.cov td{text-align:center;vertical-align:middle}
+.s2{background:var(--fill);color:#fff;font-weight:600}.s1{background:var(--half)}.s0{background:var(--none);color:var(--soft)}
+.lead{font-size:18px}header .two{margin-bottom:28px}
+@media(max-width:600px){.cov .name{position:sticky;inset-inline-start:0;width:132px;font-size:13px}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding-inline:max(5vw,16px)}nav div{max-width:1240px;margin:auto;display:flex;gap:22px}nav a{flex:none;padding-block:12px;font-size:15px}
+@media(max-width:900px){nav{position:static}}
+</style>
+<header class="band"><h1>Start with Fabro, and keep the merge gate outside the agents</h1>
+<div class="two"><div><p class="lead">No published set-up is a proven, fully unattended factory. Fabro gets closest: it runs your tests as a real gate, isolates each job in a container, and can merge by itself. Put the final checks in GitHub, where no agent can change them.</p></div>
+<div class="small soft"><p>1 January 2027. Question: how do well-known engineers set up software factories, and which set-up can Claude reproduce for full automation, automated testing and many parallel agents?</p><p>I read the code and documentation but did not run any of these tools.</p></div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="What each approach automates"><table class="cov"><thead><tr><th scope="col" class="name">Stage</th><th scope="col">Fabro</th><th scope="col">Gas City</th><th scope="col">Symphony</th><th scope="col">Foreman</th><th scope="col">Trycycle</th></tr></thead><tbody><tr><th scope="row" class="name">Picks up work by itself</th><td class="s1">Partly</td><td class="s1">Partly</td><td class="s2">Built in</td><td class="s2">Built in</td><td class="s0">You add it</td></tr><tr><th scope="row" class="name">Plans the change</th><td class="s2">Built in</td><td class="s2">Built in</td><td class="s2">Built in</td><td class="s2">Built in</td><td class="s2">Built in</td></tr><tr><th scope="row" class="name">Isolates each job</th><td class="s2">Built in</td><td class="s1">Partly</td><td class="s1">Partly</td><td class="s2">Built in</td><td class="s1">Partly</td></tr><tr><th scope="row" class="name">Runs your tests as a hard gate</th><td class="s2">Built in</td><td class="s1">Partly</td><td class="s1">Partly</td><td class="s1">Partly</td><td class="s1">Partly</td></tr><tr><th scope="row" class="name">Reviews with a separate agent</th><td class="s2">Built in</td><td class="s2">Built in</td><td class="s0">You add it</td><td class="s2">Built in</td><td class="s2">Built in</td></tr><tr><th scope="row" class="name">Opens a pull request</th><td class="s2">Built in</td><td class="s2">Built in</td><td class="s2">Built in</td><td class="s2">Built in</td><td class="s1">Partly</td></tr><tr><th scope="row" class="name">Merges without a person</th><td class="s2">Built in</td><td class="s0">You add it</td><td class="s1">Partly</td><td class="s0">You add it</td><td class="s0">You add it</td></tr><tr><th scope="row" class="name">Repairs red CI on the pull request</th><td class="s0">You add it</td><td class="s0">You add it</td><td class="s2">Built in</td><td class="s2">Built in</td><td class="s0">You add it</td></tr></tbody></table></div>
+<p class="small soft" style="margin-top:12px">My reading of each tool’s code and documentation. Fabro’s column assumes the workflow in this report. “You add it” means the tool leaves that stage to you.</p></header>
+<nav class="scroll" aria-label="Sections"><div><a href="#answer">Answer</a><a href="#findings">Findings</a><a href="#compare">Compare</a><a href="#foundation">Foundation</a><a href="#approaches">Approaches</a><a href="#plan">Plan</a><a href="#doubts">Doubts</a><a href="#sources">Sources</a></div></nav>
+
+<section class="band" id="answer"><h2>What to do, and what to expect</h2><div class="two"><div>
+<ol><li><b>Build the shared foundation first.</b> It is the same for every approach, and it is what makes unattended merging reasonable.</li>
+<li><b>Then set up Fabro</b> on a low-risk repository with three parallel jobs. If you would rather use your Claude Code sign-in than pay for API usage, choose Gas City.</li>
+<li><b>Turn on automatic merging last,</b> after about 20 clean pull requests. That number is my judgement, not a published threshold.</li>
+<li><b>Keep reading some of the code.</b> The best-documented attempt to stop reading it ended in a rewrite.</li></ol></div>
+<div><h3>Do they use particular harnesses or skills?</h3><p>Yes, but they do not agree on one. StrongDM wrote its own runner. OpenAI used Codex with a small set of skills. Yegge runs ordinary coding agents under an orchestrator. Shapiro packaged the loop as one skill. Vercel gives each stage its own agent. What they share is the process around the agents.</p></div></div></section>
+
+<section class="band" id="findings"><h2>What the research found</h2>
+<div class="two"><div><h3>The evidence for removing people is weak</h3>
+<p>Dex Horthy’s team at HumanLayer stopped reading code in July 2025. <a href="https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md">They kept hitting faults that the agents could not fix, and by November chose to rewrite</a>. He argues that tests reward working code but not code that stays easy to change. He sells tools for human review, so he has an interest in this view.</p>
+<p>StrongDM set the opposite rule: <a href="https://factory.strongdm.ai/">people neither write nor review code</a>. I found no published defect rates or results from it. <a href="https://www.globenewswire.com/news-release/2026/03/05/3250113/0/en/Delinea-Completes-StrongDM-Acquisition-to-Secure-AI-Agents-with-Continuous-Identity-Authorization.html">StrongDM was bought by Delinea in March 2026</a>. McCarthy now runs a company called Diffusion, and a recent talk of his was titled “Stop Building Software Factories”. <a href="https://www.sean-weldon.com/blog/2026-12-01-stop-building-software-factories-justin-mccarthy-diffusion">According to one write-up</a>, he still backs factories for existing products, but not for working out what to build.</p>
+<p>Passing tests is not enough on its own. Tim Sehn’s agents <a href="https://www.dolthub.com/blog/2026-03-24-a-week-in-gas-town">passed 87,000 acceptance tests on the first day</a>, yet he still thought the database’s indexes were broken a week later.</p></div>
+<div><h3>Vercel’s factory slowed sharply in October</h3><div class="bars" role="img" aria-label="Factory share of weekly commits: 11 percent in late July, a peak of 57 percent in mid-September, 1 percent in late October and zero from mid-December"><div title="Week 30: 7 of 65 commits, 11%"><i style="height:17.9%"></i><span>Jul</span></div><div title="Week 31: 22 of 66 commits, 33%"><i style="height:55.6%"></i><span></span></div><div title="Week 32: 18 of 67 commits, 27%"><i style="height:44.8%"></i><span>Aug</span></div><div title="Week 33: 30 of 99 commits, 30%"><i style="height:50.5%"></i><span></span></div><div title="Week 34: 28 of 76 commits, 37%"><i style="height:61.4%"></i><span></span></div><div title="Week 35: 81 of 151 commits, 54%"><i style="height:89.4%"></i><span></span></div><div title="Week 36: 36 of 100 commits, 36%"><i style="height:60.0%"></i><span>Sep</span></div><div title="Week 37: 22 of 72 commits, 31%"><i style="height:50.9%"></i><span></span></div><div title="Week 38: 64 of 112 commits, 57%"><i style="height:95.2%"></i><span></span></div><div title="Week 39: 56 of 128 commits, 44%"><i style="height:72.9%"></i><span></span></div><div title="Week 40: 38 of 115 commits, 33%"><i style="height:55.1%"></i><span>Oct</span></div><div title="Week 41: 61 of 150 commits, 41%"><i style="height:67.8%"></i><span></span></div><div title="Week 42: 13 of 62 commits, 21%"><i style="height:34.9%"></i><span></span></div><div title="Week 43: 2 of 137 commits, 1%"><i style="height:2.4%"></i><span></span></div><div title="Week 44: 8 of 88 commits, 9%"><i style="height:15.2%"></i><span>Nov</span></div><div title="Week 45: 4 of 192 commits, 2%"><i style="height:3.5%"></i><span></span></div><div title="Week 46: 4 of 107 commits, 4%"><i style="height:6.2%"></i><span></span></div><div title="Week 47: 1 of 66 commits, 2%"><i style="height:2.5%"></i><span></span></div><div title="Week 48: 2 of 59 commits, 3%"><i style="height:5.6%"></i><span></span></div><div title="Week 49: 1 of 70 commits, 1%"><i style="height:2.4%"></i><span>Dec</span></div><div title="Week 50: 0 of 77 commits, 0%"><i style="height:0.6%"></i><span></span></div><div title="Week 51: 0 of 153 commits, 0%"><i style="height:0.6%"></i><span></span></div><div title="Week 52: 0 of 94 commits, 0%"><i style="height:0.6%"></i><span></span></div></div><p class="small soft">Share of weekly commits to the AI SDK’s main branch made by Vercel’s factory account, July to December 2026. Top of scale: 60%. I counted these from the <a href="https://github.com/vercel/ai">public history</a>, leaving out release and dependency bots. I do not know why it fell; the work may have moved to another account.</p></div></div>
+<div class="two" style="margin-top:28px"><div><h3>The set-ups share five habits</h3><ul>
+<li><b>Written intent.</b> Jobs start from a spec or issue with testable acceptance criteria.</li>
+<li><b>A short map for agents.</b> OpenAI found that one large instruction file failed, so <a href="https://openai.com/index/harness-engineering/">AGENTS.md became a table of contents of about 100 lines</a>.</li>
+<li><b>One place per job.</b> Each job gets its own worktree, clone or container.</li>
+<li><b>A fresh reviewer.</b> Trycycle, Gas City and Foreman all use an agent that did not write the change.</li>
+<li><b>Regular clean-up.</b> OpenAI runs background agents that look for drift and open small fixes.</li></ul></div>
+<div><h3>Good testing goes beyond unit tests</h3><p>StrongDM keeps <a href="https://factory.strongdm.ai/">end-to-end scenarios outside the codebase, like a holdout set in machine learning</a>, so agents cannot write code to fit them. An AI judge estimates how often a user would be satisfied.</p><p>It also built <a href="https://factory.strongdm.ai/techniques/dtu">working copies of services such as Okta, Jira and Slack</a> to test against. The foundation below includes a small version of the holdout idea. Add service copies only when an outside service blocks your testing.</p></div></div>
+<div class="two" style="margin-top:28px"><div><h3>Parallel work is limited by overlap and review</h3><p>The defaults are modest: 5 jobs in Fabro and 10 agents in Symphony. Gas City has no cap unless you set one. More agents help only when jobs touch different modules. Start with three.</p></div>
+<div><h3>Costs are high and rarely published</h3><ul><li>StrongDM’s <a href="https://factory.strongdm.ai/">$1,000 a day per engineer</a> is a rule of thumb, not a reported bill.</li><li>Lopopolo’s team used <a href="https://latent.space/p/harness-eng">about a billion tokens a day</a>.</li><li>Sehn spent <a href="https://www.dolthub.com/blog/2026-03-24-a-week-in-gas-town">$3,000 in a week</a>, about $100 an hour.</li><li>I found no cost per merged pull request for any of the five.</li></ul></div></div></section>
+
+<style>.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:16px}.ctl label{display:inline-flex;gap:8px;align-items:center;min-height:44px}.ctl input{width:20px;height:20px;accent-color:var(--fill)}
+@media(max-width:900px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:10em}.stack td::before{content:attr(data-l);float:inline-start;width:9.5em;margin-inline-start:-10em;color:var(--soft)}}[hidden]{display:none!important}</style>
+<section class="band" id="compare"><h2>Compare the approaches</h2><div class="ctl" id="ctl"><label><input type="checkbox" id="f-merge" value="merge">Can merge without a person</label><label><input type="checkbox" id="f-hard" value="hard">Hard test gate built in</label><label><input type="checkbox" id="f-local" value="local">Runs on your machine</label><label><input type="checkbox" id="f-sub" value="sub">Uses a coding agent sign-in</label><label>Sort by <select id="sort"><option value="i">Recommendation</option><option value="par">Parallel limit</option><option value="date">Latest commit</option></select></label></div>
+<table class="stack" id="cmp"><thead><tr><th scope="col">Approach</th><th scope="col">Type</th><th scope="col">Merges without a person</th><th scope="col">Tests as a gate</th><th scope="col">Parallel limit by default</th><th scope="col">Isolation</th><th scope="col">Runs on</th><th scope="col">Pays through</th><th scope="col">Last commit seen</th></tr></thead><tbody><tr data-i="0" data-par="5" data-merge="1" data-hard="1" data-local="1" data-sub="0" data-date="20261231"><td><b>A. Fabro</b></td><td>Graph engine</td><td>Yes, with GitHub auto-merge</td><td>Yes, a shell step</td><td>5 jobs</td><td>Container</td><td>Your machine or server</td><td>API key</td><td>31 Dec 2026</td></tr><tr data-i="1" data-par="99" data-merge="0" data-hard="0" data-local="1" data-sub="1" data-date="20270101"><td><b>B. Gas City</b></td><td>Agent orchestrator</td><td>No, add GitHub auto-merge</td><td>Optional formula step</td><td>No cap set</td><td>Git worktree</td><td>Your machine</td><td>Claude Code or Codex sign-in</td><td>1 Jan 2027</td></tr><tr data-i="2" data-par="10" data-merge="1" data-hard="0" data-local="1" data-sub="1" data-date="20260915"><td><b>C. Symphony</b></td><td>Issue poller</td><td>Possible, after you edit the workflow</td><td>Agent runs them, CI confirms</td><td>10 agents</td><td>Separate clone</td><td>Your machine</td><td>Codex sign-in</td><td>15 Sep 2026</td></tr><tr data-i="3" data-par="2" data-merge="0" data-hard="0" data-local="0" data-sub="0" data-date="20261124"><td><b>D. Foreman</b></td><td>Hosted agent team</td><td>No merge tool</td><td>Agent runs them, CI confirms</td><td>No cap found</td><td>Cloud sandbox</td><td>Vercel</td><td>Vercel AI Gateway</td><td>24 Nov 2026</td></tr><tr data-i="4" data-par="1" data-merge="0" data-hard="0" data-local="1" data-sub="1" data-date="20260630"><td><b>E. Trycycle</b></td><td>Single skill</td><td>No</td><td>Agent runs them</td><td>1 per session</td><td>Git worktree</td><td>Your machine</td><td>Claude Code or Codex sign-in</td><td>30 Jun 2026</td></tr></tbody></table><p id="none" hidden>No approach meets all of these. Clear one of the filters.</p></section>
+
+<style>.code{border:1px solid var(--line);border-radius:4px;margin:16px 0}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}pre{margin:0;padding:14px;max-height:460px;background:var(--none)}#rules,#foundation-run,[id^=run-]{white-space:pre-wrap}.gate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-block:8px 24px}@media(max-width:700px){.gate{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="foundation"><h2>The shared foundation: three checks that agents cannot edit</h2>
+<div class="gate"><div><h3>check</h3><p>Runs your lint, type checks and tests in GitHub, not in the agent’s workspace.</p></div><div><h3>guard</h3><p>Blocks any pull request that touches the checks, the workflows or the agent instructions.</p></div><div><h3>holdout</h3><p>Runs private scenarios that the building agents never see, and reports only pass or fail.</p></div></div>
+<p>These files are my own design, drawn from the practices above. I tested the dispatch script and the guard’s path rule with stand-in commands, and checked that the workflow files parse. They have not run on GitHub.</p>
+<p><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">GitHub requires a paid plan for branch protection on private repositories</a>. Public repositories can use it for free. The holdout check also runs the pull request’s code, so a hostile change could still read the scenarios.</p>
+<div class="code"><div class="bar"><b>Foundation brief</b><button type="button" data-copy="foundation-run">Copy</button></div><pre tabindex="0"><code id="foundation-run">SHARED FOUNDATION (do this before installing any engine)
+
+Goal: a pull request can only merge when checks that no agent controls are green.
+
+1. Ask the user for: target repository, main language, test command, monthly spend limit, and which engine (A to E).
+2. Work on a scratch or low-risk repository first. Do not start on production.
+3. Create scripts/check.sh. It must run install, lint, type check and tests, and fail on the first error. The version in this report is for Python with uv; adapt the commands to the repository.
+4. Create .github/workflows/check.yml, guard.yml and holdout.yml from this report. Replace OWNER/REPO-holdout.
+5. USER STEP: create a separate private repository for holdout scenarios. Add 5 to 10 end-to-end tests written from the user&#x27;s point of view. The building agents must never have access to it. Add a read-only deploy key as the secret HOLDOUT_DEPLOY_KEY.
+6. Write AGENTS.md, about 100 lines: what the project is, where things live, the one check command, the layering rules, and the protected paths (.github, .fabro, scripts, specs, AGENTS.md, CLAUDE.md). Make CLAUDE.md the single line @AGENTS.md.
+7. USER STEP: on the default branch, require a pull request and require the checks named check, guard and holdout. Pin each required check to the GitHub Actions app, so that another app cannot report a check with the same name. Do not allow bypass. Allow auto-merge in the repository settings.
+8. USER STEP: give the factory its own GitHub App or fine-grained token, limited to the target repository, with contents and pull requests write. No administration or workflows permission, and no access to the holdout repository.
+9. USER STEP: set a monthly spend limit with the model provider.
+10. Prove the gate before any agent runs: open one pull request with a failing test, one that edits scripts/check.sh, and one that breaks a holdout scenario. All three must be blocked. Then open a good one, which must be mergeable.
+
+Specification template, one file per job in specs/ready/NAME.md:
+  Title
+  Why
+  Behaviour wanted
+  Acceptance criteria, each one testable
+  Out of scope
+  Files or modules this job may touch
+Jobs that run at the same time must not touch the same modules.</code></pre></div><details class="app"><summary><h3>Foundation files</h3><span>Four files</span></summary><div class="code"><div class="bar"><b>scripts/check.sh</b><button type="button" data-copy="check-sh">Copy</button></div><pre tabindex="0"><code id="check-sh">#!/usr/bin/env bash
+set -euo pipefail
+cd &quot;$(git rev-parse --show-toplevel)&quot;
+uv sync --frozen
+uv run ruff check .
+uv run mypy .
+uv run pytest -q</code></pre></div><div class="code"><div class="bar"><b>.github/workflows/check.yml</b><button type="button" data-copy="check-yml">Copy</button></div><pre tabindex="0"><code id="check-yml">name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+      - run: bash scripts/check.sh</code></pre></div><div class="code"><div class="bar"><b>.github/workflows/guard.yml</b><button type="button" data-copy="guard-yml">Copy</button></div><pre tabindex="0"><code id="guard-yml">name: guard
+on:
+  pull_request_target:
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files=$(gh api --paginate &quot;repos/$REPO/pulls/$PR/files&quot; --jq &#x27;.[] | .filename, (.previous_filename // empty)&#x27;)
+          if printf &#x27;%s\n&#x27; &quot;$files&quot; | grep -E &#x27;^(\.github/|\.fabro/|scripts/|specs/|AGENTS\.md$|CLAUDE\.md$)&#x27;; then
+            echo &quot;This pull request changes protected factory files.&quot;
+            exit 1
+          fi</code></pre></div><div class="code"><div class="bar"><b>.github/workflows/holdout.yml</b><button type="button" data-copy="holdout-yml">Copy</button></div><pre tabindex="0"><code id="holdout-yml">name: holdout
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: OWNER/REPO-holdout
+          ssh-key: ${{ secrets.HOLDOUT_DEPLOY_KEY }}
+          path: .holdout
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+      - run: |
+          uv sync --frozen
+          if uv run pytest .holdout -q &gt; /tmp/holdout.log 2&gt;&amp;1; then
+            echo &quot;Holdout scenarios passed.&quot;
+          else
+            echo &quot;Holdout scenarios failed. Details are withheld from the builder.&quot;
+            exit 1
+          fi</code></pre></div></details></section>
+
+<style>details.app{border-top:1px solid var(--line);padding-block:6px}details.app:last-of-type{border-bottom:1px solid var(--line)}summary{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;cursor:pointer;padding-block:14px;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"+";width:16px;font-size:22px;line-height:1;color:var(--teal)}[open]>summary::before{content:"–"}summary h3{margin:0;font-size:20px}summary span{color:var(--soft)}dl{margin:0;font-size:15px}dl div{padding-block:8px;border-bottom:1px solid var(--line)}dt{font-weight:600}dd{margin:0}.say{margin-inline-start:12px}button.main{margin-top:12px}</style>
+<section class="band" id="approaches"><h2>Five approaches Claude can set up</h2><p>To use one, give Claude this file and say, for example, “Set up approach A from this report on my repository.” You can also copy a brief, which includes the rules for Claude, the foundation and the files.</p>
+<div class="code"><div class="bar"><b>Rules for Claude</b><button type="button" data-copy="rules">Copy</button></div><pre tabindex="0"><code id="rules">RULES FOR CLAUDE WHEN SETTING UP A FACTORY FROM THIS REPORT
+
+- Complete the shared foundation first, then the one approach the user chose.
+- Before each install, read the tool&#x27;s current README. If a command here differs from it, follow the README and tell the user what changed.
+- None of these recipes has been run end to end. Treat every step as unproven until you have seen it work.
+- Stop and ask the user to do every line marked USER STEP. Never type, print or store a key.
+- Show the user any installer before running it. Do not pipe a script into a shell without reading it.
+- Start with one job, then three at once. Keep automatic merging off until the user says otherwise.
+- Finish by showing evidence: a blocked bad pull request, a passing good one, and how to stop the factory.</code></pre></div>
+<details class="app" id="approach-a" open><summary><h3>A. Fabro</h3><span>Closest match to your goal</span></summary>
+<div class="two"><div><p><b>Based on.</b> Justin McCarthy, with Jay Taylor and Navan Chauhan, at StrongDM. They published <a href="https://github.com/strongdm/attractor">Attractor</a>, a specification for a pipeline runner, not a product. Fabro is the most active of the <a href="https://factory.strongdm.ai/products/attractor">community implementations they list</a>.</p><p><b>How it works.</b> You draw the factory as a graph: plan, implement, run checks, review, finish. Shell steps return a real pass or fail, and a failure goes back to the builder. <a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/reference/dot-language.mdx">A step marked as a goal gate</a> fails the whole run if it does not pass. <a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/execution/run-configuration.mdx">Fabro then opens a pull request and can turn on GitHub auto-merge</a>.</p><p><b>Why choose it.</b> It is the only one of the five with a hard test gate, container isolation and automatic merging all built in.</p><p><b>Why not.</b> <a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/administration/security.mdx">Fabro calls itself a research preview</a> and has had no outside penetration test. Steps inside one run <a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/workflows/stages-and-nodes.mdx">share a checkout</a>, so parallel work means separate runs. I found no independent review of it.</p></div><dl><div><dt>Agents and models</dt><dd>Fabro’s own agent loop over provider APIs. This recipe builds with Claude Opus and reviews with a GPT model.</dd></div><div><dt>Skills</dt><dd>None needed. The graph and AGENTS.md carry the process.</dd></div><div><dt>Parallel jobs</dt><dd><a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/administration/server-configuration.mdx">5 at once by default</a>, adjustable. Each has its own container.</dd></div><div><dt>You still do</dt><dd>Write specs and holdout scenarios, and handle failed pull requests.</dd></div><div><dt>Billing</dt><dd>Model API usage.</dd></div></dl></div>
+<button type="button" class="main" data-brief="a">Copy the full brief for Claude</button><span class="say" role="status"></span>
+<div class="code"><div class="bar"><b>Set-up brief</b><button type="button" data-copy="run-a">Copy</button></div><pre tabindex="0"><code id="run-a">APPROACH A: FABRO (StrongDM pattern)
+
+Needs: Apple Silicon Mac, Linux, or WSL2; Docker; an Anthropic API key; an OpenAI API key for the reviewer.
+
+1. Read the installer page, then install:
+   brew install fabro-sh/tap/fabro-nightly
+   fabro install
+   Choose GitHub App mode, not token mode, and install the app on the target repository only.
+2. Start the server and check it:
+   fabro server start
+   fabro doctor
+3. USER STEP, keys go in the server vault:
+   fabro provider login --provider anthropic
+   fabro provider login --provider openai
+4. In the target repository:
+   fabro repo init
+   Create .fabro/workflows/factory/workflow.fabro and workflow.toml from this report.
+   Change the Docker image and the setup command if the project is not Python with uv.
+5. Commit and push these files, then validate:
+   fabro validate .fabro/workflows/factory/workflow.fabro
+   fabro preflight .fabro/workflows/factory/workflow.toml
+   Fix anything that these report. The installed version may differ from the version read for this report.
+6. Run one small job and watch it:
+   fabro run factory --goal-file specs/ready/NAME.md
+   Confirm that the pull request opens and that all three checks run.
+7. Run a job whose first attempt is likely to fail a test. Confirm that the run loops back to implement.
+8. Add scripts/dispatch.sh. Set the server limit in ~/.fabro/settings.toml, restart the server, and run the script:
+   [server.scheduler]
+   max_concurrent_runs = 3
+9. After about 20 merged pull requests without a bad merge, set auto_merge = true in workflow.toml. Raise max_concurrent_runs gradually.
+10. To make it continuous, run scripts/dispatch.sh from cron or launchd every 15 minutes.
+
+Stop: create .factory/PAUSED, then cancel active runs.
+Not covered: if a holdout fails after the pull request opens, this recipe does not repair it. Close the pull request, improve the spec, and give it a new file name.</code></pre></div><div class="code"><div class="bar"><b>.fabro/workflows/factory/workflow.fabro</b><button type="button" data-copy="fab-dot">Copy</button></div><pre tabindex="0"><code id="fab-dot">digraph Factory {
+  graph [
+    goal=&quot;Implement the supplied spec&quot;,
+    max_node_visits=12,
+    model_stylesheet=&quot;
+      * { model: opus; }
+      #review { model: sol; }
+    &quot;
+  ]
+  rankdir=LR
+
+  start [shape=Mdiamond]
+  exit [shape=Msquare]
+
+  setup [shape=parallelogram, script=&quot;uv sync --frozen&quot;, timeout=&quot;10m&quot;, on_failure=&quot;exit&quot;]
+
+  plan [prompt=&quot;Read AGENTS.md and the goal. Write a short plan to .factory-plan.md listing files, interfaces and tests. Stop with outcome failed if the goal has no acceptance criteria.&quot;]
+
+  implement [max_visits=5, prompt=&quot;Implement the plan, tests first. Fix any check or review failures reported by earlier stages. Do not edit .github, .fabro, scripts, specs, AGENTS.md or CLAUDE.md. Do not skip or weaken a test. Delete .factory-plan.md when the work is complete.&quot;]
+
+  checks [shape=parallelogram, script=&quot;bash scripts/check.sh&quot;, timeout=&quot;20m&quot;, goal_gate=true]
+
+  review [goal_gate=true, output_schema=&quot;routing&quot;, prompt=&quot;You did not write this change. Compare the full diff against the goal. Check each acceptance criterion, missing tests, duplicated logic and unsafe code. Do not edit files. End with JSON: {\&quot;outcome\&quot;: \&quot;succeeded\&quot;} if there are no blocking problems, otherwise {\&quot;outcome\&quot;: \&quot;failed\&quot;, \&quot;failure_reason\&quot;: \&quot;what to fix\&quot;}.&quot;]
+
+  start -&gt; setup -&gt; plan
+  plan -&gt; implement [condition=&quot;outcome=succeeded&quot;]
+  implement -&gt; checks
+  checks -&gt; review [condition=&quot;outcome=succeeded&quot;]
+  checks -&gt; implement [condition=&quot;outcome=failed&quot;]
+  review -&gt; exit [condition=&quot;outcome=succeeded&quot;]
+  review -&gt; implement [condition=&quot;outcome=failed&quot;]
+}</code></pre></div><div class="code"><div class="bar"><b>.fabro/workflows/factory/workflow.toml</b><button type="button" data-copy="fab-toml">Copy</button></div><pre tabindex="0"><code id="fab-toml">_version = 1
+
+[workflow]
+graph = &quot;workflow.fabro&quot;
+
+[run.environment.image]
+docker = &quot;ghcr.io/astral-sh/uv:python3.12-bookworm&quot;
+
+[run.pull_request]
+enabled = true
+draft = false
+auto_merge = false
+merge_strategy = &quot;squash&quot;</code></pre></div><div class="code"><div class="bar"><b>scripts/dispatch.sh</b><button type="button" data-copy="fab-disp">Copy</button></div><pre tabindex="0"><code id="fab-disp">#!/usr/bin/env bash
+set -euo pipefail
+cd &quot;$(git rev-parse --show-toplevel)&quot;
+state=.factory/dispatched
+mkdir -p &quot;$state&quot;
+if [ -f .factory/PAUSED ]; then echo &quot;paused&quot;; exit 0; fi
+last=$(gh run list --branch main --workflow check.yml --limit 1 --json conclusion --jq &#x27;.[0].conclusion&#x27;)
+if [ &quot;$last&quot; != &quot;success&quot; ]; then echo &quot;main is not green: ${last:-no run}&quot;; exit 1; fi
+for spec in specs/ready/*.md; do
+  [ -e &quot;$spec&quot; ] || continue
+  name=$(basename &quot;$spec&quot; .md)
+  [ -e &quot;$state/$name&quot; ] &amp;&amp; continue
+  fabro run factory --detach --goal-file &quot;$spec&quot; --label &quot;spec=$name&quot; &gt; &quot;$state/$name.tmp&quot;
+  mv &quot;$state/$name.tmp&quot; &quot;$state/$name&quot;
+  echo &quot;started $name&quot;
+done</code></pre></div></details><details class="app" id="approach-b"><summary><h3>B. Gas City</h3><span>Best if you want to use your Claude Code sign-in</span></summary>
+<div class="two"><div><p><b>Based on.</b> Steve Yegge built <a href="https://github.com/gastownhall/gastown">Gas Town</a>, which ran a “town” of agents with named roles. Its README now sends people to <a href="https://github.com/gastownhall/gascity">Gas City</a>, by Julian Knutsen, Chris Sells and others.</p><p><b>How it works.</b> A job goes through a formula called build-basic: <a href="https://github.com/gastownhall/gascity-packs/blob/main/gascity/README.md">requirements, plan, plan review, split into tasks, parallel build, review, finish</a>. Headless mode never stops to ask. Pushing and opening a pull request are off until you turn them on.</p><p><b>Why choose it.</b> It splits one job across several agents by itself, which the others do not. It also runs the Claude Code or Codex you are already signed in to.</p><p><b>Why not.</b> Agents run with permission prompts off and work in git worktrees, not containers. The standard formula asks agents to run tests and a reviewer to check the evidence, so the GitHub gate matters more here. Gas Town’s early users reported <a href="https://maggieappleton.com/gastown">lost work and merge conflicts</a>; I found no independent test of Gas City 1.x.</p></div><dl><div><dt>Agents and models</dt><dd>Claude Code, Codex, Gemini and others. No model is fixed.</dd></div><div><dt>Tools</dt><dd>tmux for sessions, Beads for tasks, Dolt for storage.</dd></div><div><dt>Skills and roles</dt><dd>Formulas, packs, and roles such as run operator and implementation worker.</dd></div><div><dt>Parallel agents</dt><dd><a href="https://github.com/gastownhall/gascity/blob/main/docs/reference/config.md">Unlimited unless you set a cap</a>.</dd></div><div><dt>You still do</dt><dd>Write specs and turn on merging.</dd></div></dl></div>
+<button type="button" class="main" data-brief="b">Copy the full brief for Claude</button><span class="say" role="status"></span>
+<div class="code"><div class="bar"><b>Set-up brief</b><button type="button" data-copy="run-b">Copy</button></div><pre tabindex="0"><code id="run-b">APPROACH B: GAS CITY (Yegge&#x27;s successor to Gas Town)
+
+Needs: macOS or Linux, Homebrew, and a logged-in Claude Code. Run it in a virtual machine or under a separate user account, because agents run with permission prompts off.
+
+1. Install:
+   unalias gc 2&gt;/dev/null
+   export DO_NOT_TRACK=1
+   brew install gascity
+   gc version
+2. Git must have user.name and user.email. Copy them to Dolt:
+   dolt config --global --add user.name &quot;$(git config --global user.name)&quot;
+   dolt config --global --add user.email &quot;$(git config --global user.email)&quot;
+3. Create the city and add the repository, which needs an origin remote:
+   gc init ~/my-city --template gascity --default-provider claude
+   cd ~/my-city &amp;&amp; gc rig add /path/to/myrepo
+4. In ~/my-city/city.toml, add this under the existing [workspace] table. The default is unlimited:
+   max_active_sessions = 4
+5. Smoke test:
+   gc sling myrepo/claude &quot;Create hello.sh that prints hello world and commit it&quot; --on mol-do-work
+6. Full factory run, with no prompts and a pull request at the end:
+   cd /path/to/myrepo
+   gc bd create &quot;PASTE THE SPEC TITLE AND BODY&quot;
+   gc sling myrepo/gc.run-operator BEAD_ID --on build-basic \
+     --var artifact_root=plans/JOB_NAME/build \
+     --var interaction_mode=headless \
+     --var push=true --var open_pr=true
+   If the target name is rejected, run the same command without the myrepo/ prefix from inside the repository.
+7. Turn on merging for that pull request, from an account that the agents cannot use:
+   gh pr merge NUMBER --auto --squash
+8. Repeat step 6 for more jobs. The cap in step 4 limits how many agents run.
+9. Optional hard gate inside Gas City: a formula step with [steps.check.check], mode = &quot;exec&quot; and path = &quot;scripts/check.sh&quot;.
+
+Stop: gc stop ~/my-city
+Remove: gc supervisor uninstall, then brew uninstall gascity</code></pre></div></details><details class="app" id="approach-c"><summary><h3>C. Symphony</h3><span>Best for working through a backlog of issues</span></summary>
+<div class="two"><div><p><b>Based on.</b> Ryan Lopopolo’s “harness engineering” work at OpenAI, and <a href="https://openai.com/index/open-source-codex-orchestration-symphony/">Symphony</a> by Alex Kotliarskyi, Victor Zhu and Zach Brock. Lopopolo has since <a href="https://latent.space/wiki/ryan-lopopolo/">moved to Google Cloud</a>.</p><p><b>How it works.</b> Symphony watches an issue tracker and gives each open issue its own workspace and agent. <a href="https://github.com/openai/symphony/blob/main/elixir/WORKFLOW.md">The agent reproduces the problem, builds, tests, opens a pull request and deals with feedback until CI is green</a>. The published workflow then waits for a person before merging.</p><p><b>Why choose it.</b> You work in your tracker, and the factory keeps taking the next issue. It also fixes red CI without extra set-up.</p><p><b>Why not.</b> <a href="https://github.com/openai/symphony/blob/main/elixir/README.md">The README calls this version evaluation-only</a> and OpenAI does not plan to maintain it as a product. The last commit was in September. The agent reviewer that OpenAI used is not included.</p></div><dl><div><dt>Agents and models</dt><dd>Codex. <a href="https://github.com/Automattic/symphony">Automattic’s fork</a> also runs Claude Code, but only with Linear. Its last commit was in July 2026.</dd></div><div><dt>Skills</dt><dd>commit, push, pull, land, linear, debug and release.</dd></div><div><dt>Habits to copy</dt><dd><a href="https://openai.com/index/harness-engineering/">A 100-line AGENTS.md, strict layer checks, a running app per worktree, and scheduled clean-up agents</a>.</dd></div><div><dt>Parallel agents</dt><dd><a href="https://github.com/openai/symphony/blob/main/elixir/lib/symphony_elixir/config/schema.ex">10 by default</a>.</dd></div><div><dt>You still do</dt><dd>Write issues, add a reviewer, and remove the approval step if you want automatic merging.</dd></div></dl></div>
+<button type="button" class="main" data-brief="c">Copy the full brief for Claude</button><span class="say" role="status"></span>
+<div class="code"><div class="bar"><b>Set-up brief</b><button type="button" data-copy="run-c">Copy</button></div><pre tabindex="0"><code id="run-c">APPROACH C: SYMPHONY (OpenAI pattern)
+
+Needs: a logged-in Codex CLI, authenticated gh, mise, and GITHUB_TOKEN. This route uses GitHub Issues. For Claude Code, use the Automattic fork, which needs Linear.
+
+1. Build:
+   git clone https://github.com/openai/symphony
+   cd symphony/elixir
+   mise trust &amp;&amp; mise install
+   mise exec -- mix setup
+   mise exec -- mix build
+2. Copy .codex/skills/commit, push, pull and land into the target repository. Replace &quot;make -C elixir all&quot; with bash scripts/check.sh.
+3. Create WORKFLOW.md in the target repository. Front matter:
+   ---
+   tracker:
+     kind: github
+     provider:
+       repo: OWNER/REPO
+     required_labels: [agent-ready]
+     active_states: [open]
+     terminal_states: [closed]
+   workspace:
+     root: ~/code/symphony-workspaces
+   hooks:
+     after_create: |
+       git clone --depth 1 git@github.com:OWNER/REPO.git .
+   agent:
+     max_concurrent_agents: 2
+     max_turns: 20
+   codex:
+     command: codex app-server
+     approval_policy: never
+     thread_sandbox: workspace-write
+     turn_sandbox_policy:
+       type: workspaceWrite
+       networkAccess: true
+   ---
+4. Write the prompt below the front matter, based on elixir/WORKFLOW.md. Replace the Linear statuses with labels. Tell the agent to remove agent-ready when it hands over, or the open issue may be picked up again.
+5. Start it. The README leaves out the first flag, but the code requires it:
+   mise exec -- ./bin/symphony \
+     --i-understand-that-this-will-be-running-without-the-usual-guardrails \
+     --port 4000 /path/to/WORKFLOW.md
+6. Label one small issue agent-ready. Confirm one workspace, one pull request and a clean stop.
+7. For automatic merging, remove the human approval state from the prompt and let the land skill merge once the required checks are green.
+8. Add a reviewer yourself: a CI job that posts a review comment starting &quot;## Codex Review&quot;.
+9. Raise max_concurrent_agents. The default is 10.
+
+Stop: end the process. Remove the agent-ready label from waiting issues.</code></pre></div></details><details class="app" id="approach-d"><summary><h3>D. Foreman</h3><span>Best managed cloud option, but a person merges</span></summary>
+<div class="two"><div><p><b>Based on.</b> Lars Grammel and the Vercel AI SDK team. <a href="https://vercel.com/blog/building-a-software-factory-for-ai-sdk">Their production factory</a> is described in detail, but I could not find its source code. <a href="https://github.com/vercel-labs/eve-software-factory-template">Foreman</a> is the public Vercel template with similar roles.</p><p><b>How it works.</b> A labelled issue goes through triage, research, analysis, implementation and review, each with its own agent. The result is a draft pull request. If CI fails, Foreman makes up to two repair attempts.</p><p><b>Why choose it.</b> It has the most careful security design of the five: separate sandboxes, limited network access, and credentials kept out of the agent’s reach. Nothing runs on your machine.</p><p><b>Why not.</b> It has no merge tool, by design. It also ties you to Vercel’s hosting and model gateway. <a href="https://github.com/vercel-labs/eve-software-factory-template/blob/main/.github/ARCHITECTURE.md">Its own documentation</a> says some protections have not been tested live.</p></div><dl><div><dt>Agents and models</dt><dd>Claude for orchestration, research and building; GPT for analysis and review.</dd></div><div><dt>Skills</dt><dd>triaging-issues, writing-quality and github-linear-bridging.</dd></div><div><dt>Parallel jobs</dt><dd>One session per issue. I found no documented cap.</dd></div><div><dt>You still do</dt><dd>Review and merge every pull request.</dd></div><div><dt>Billing</dt><dd>Vercel usage plus AI Gateway.</dd></div></dl></div>
+<button type="button" class="main" data-brief="d">Copy the full brief for Claude</button><span class="say" role="status"></span>
+<div class="code"><div class="bar"><b>Set-up brief</b><button type="button" data-copy="run-d">Copy</button></div><pre tabindex="0"><code id="run-d">APPROACH D: FOREMAN (Vercel template)
+
+Needs: Node 24, pnpm, the Vercel CLI, a Vercel account with a payment method for AI Gateway, and a repository with real tests and CI.
+
+1. USER STEP: open https://github.com/vercel-labs/eve-software-factory-template and use its Deploy button. This creates the GitHub and Linear connectors and a private Blob store, and asks for FACTORY_REPO and FACTORY_LABEL.
+2. Clone the repository that the deployment generated, then:
+   pnpm install
+   vercel link
+   vercel env pull
+3. Add memory and redeploy:
+   eve integration setup file-memory
+   eve deploy
+4. GitHub App permissions: read and write on contents, issues and pull requests; read on Actions, Checks and commit statuses. Install it on the target repository only.
+5. Set FACTORY_SETUP_COMMAND to the project&#x27;s install command. Put the check command in the target repository&#x27;s AGENTS.md.
+6. Verify:
+   pnpm test
+   pnpm validate
+7. Label one small issue with the factory label. Expect a draft pull request.
+8. Models are in agent/lib/models.ts. Keep the reviewer on a different provider from the implementer.
+9. Foreman has no merge tool. To merge without a person, you must mark the draft ready and enable GitHub auto-merge yourself. Vercel publishes no evidence that this is safe.
+
+Stop: remove the label, or disable the GitHub App installation.</code></pre></div></details><details class="app" id="approach-e"><summary><h3>E. Trycycle</h3><span>Quickest to try, but not a full factory</span></summary>
+<div class="two"><div><p><b>Based on.</b> Dan Shapiro, who named the “dark factory” level. <a href="https://github.com/danshapiro/trycycle">Trycycle</a> is one skill. His larger tool, <a href="https://github.com/danshapiro/kilroy">Kilroy</a>, follows the same StrongDM design as Fabro but has had no commits since April 2026.</p><p><b>How it works.</b> <a href="https://github.com/danshapiro/trycycle/blob/main/SKILL.md">The skill writes a plan, has fresh agents criticise it, builds it with tests first, then has fresh agents review it</a>. It repeats until no serious problems remain or it reaches its limit.</p><p><b>Why choose it.</b> It installs in a minute and shows you how a build-and-review loop behaves on your own code.</p><p><b>Why not.</b> You must approve the testing strategy, and you choose what to do at the end. It handles one job per session. The last commit was in June 2026.</p></div><dl><div><dt>Agents and models</dt><dd>Claude Code, Codex, Kimi or OpenCode.</dd></div><div><dt>Skills</dt><dd>trycycle, with planning, worktree, executing and finishing sub-skills.</dd></div><div><dt>Parallel jobs</dt><dd>One per session. Several sessions are possible but not documented.</dd></div><div><dt>You still do</dt><dd>Approve tests, pick the ending, and merge.</dd></div></dl></div>
+<button type="button" class="main" data-brief="e">Copy the full brief for Claude</button><span class="say" role="status"></span>
+<div class="code"><div class="bar"><b>Set-up brief</b><button type="button" data-copy="run-e">Copy</button></div><pre tabindex="0"><code id="run-e">APPROACH E: TRYCYCLE (Shapiro&#x27;s simple loop)
+
+Needs: git, python3, Claude Code, and a repository with an origin remote and a main branch. Use a container or virtual machine.
+
+1. Install at the version read for this report:
+   git clone https://github.com/danshapiro/trycycle.git ~/.claude/skills/trycycle
+   git -C ~/.claude/skills/trycycle checkout eb25b5141187b667096d948198617075f8e8e55a
+2. Add .worktrees and .trycycle-artifacts to .gitignore and commit.
+3. Restart Claude Code in the target repository and ask:
+   Use trycycle to implement specs/ready/NAME.md. Open a pull request when finished.
+4. Approve the testing strategy when asked. The skill requires this.
+5. Leave it. It allows up to 5 plan rounds and 8 review rounds.
+6. For parallel work, open several sessions, one job each. The limit is not documented.
+
+Use this to learn the loop, not as the final factory.</code></pre></div></details></section>
+
+<section class="band" id="plan"><h2>A sensible order</h2><ol><li><b>Prove the gate.</b> Build the foundation and show that three bad pull requests are blocked.</li><li><b>Run one job.</b> Use Fabro with merging off. Read the whole change.</li><li><b>Run three jobs at once.</b> Pick specs that touch different modules. Note the cost of each.</li><li><b>Merge automatically.</b> Start with low-risk work such as tests, documentation and small fixes.</li><li><b>Add upkeep.</b> Schedule a weekly clean-up job, and read a sample of merged changes yourself.</li></ol><p><b>Turn merging off again</b> if a fault reaches main that the checks missed, if the same job fails twice, or if you can no longer explain how a module works.</p></section>
+
+<section class="band" id="doubts"><h2>Disagreements, gaps and confidence</h2><div class="two"><div><h3>Where sources disagree</h3><ul>
+<li><b>Code review.</b> StrongDM removed it. OpenAI made it optional. Vercel requires it. Horthy wants it back.</li>
+<li><b>Vercel’s results.</b> <a href="https://vercel.com/blog/building-a-software-factory-for-ai-sdk">One post gives both 25–35% and 25–40%</a> of merged pull requests. My count supports about 30% for that period.</li>
+<li><b>Symphony’s safety.</b> Its documentation mentions safer defaults, but <a href="https://github.com/openai/symphony/blob/main/elixir/lib/symphony_elixir/cli.ex">the start-up message says there are no guardrails</a>.</li>
+<li><b>Scale in Gas Town.</b> The project claims 20 to 30 agents. One early user <a href="https://maggieappleton.com/gastown">struggled beyond about five</a>.</li></ul>
+<h3>Known incidents</h3><ul><li>Ten parallel Kilroy agents <a href="https://github.com/danshapiro/kilroy/blob/main/docs/plans/2026-04-24-kilroy-fixes-from-feedback.md">left their worktrees and edited the user’s real repository</a>. This is why containers matter.</li><li>A Vercel reviewer agent found that <a href="https://github.com/vercel/ai/pull/22504">a factory fix had not fixed the bug</a>, and a maintainer closed it.</li><li>A user claimed that Gas Town’s bundled release jobs <a href="https://www.neura.market/news/gas-town-llm-credits-user-complaint-github-issue">could spend users’ credits on the maintainers’ project</a>. I could not establish the outcome.</li></ul></div>
+<div><h3>What I could not establish</h3><ul><li>Defect rates, or cost per merged pull request, for any approach.</li><li>Independent reviews of Fabro, Gas City 1.x or Foreman.</li><li>Whether StrongDM’s factory still runs under Delinea.</li><li>Source code for Vercel’s production factory.</li></ul>
+<h3>How confident I am</h3><ul><li><b>High:</b> project status, commands and defaults, which I read in the repositories.</li><li><b>Medium:</b> the recommendation. It rests on features, not on measured results.</li><li><b>Low:</b> that any recipe works first time. Expect Claude to fix small differences between versions.</li></ul><p class="small soft">Most success figures come from people who build or sell these tools. This report was written by Claude, made by Anthropic, whose models several of these tools use.</p></div></div></section>
+
+<style>.src{columns:3 300px;column-gap:40px}.src div{break-inside:avoid;margin-bottom:20px}.src ul{list-style:none;padding:0;font-size:14px}.src .soft{display:block}.bars{display:flex;align-items:flex-end;gap:3px;height:210px;border-bottom:1px solid var(--line);margin-bottom:32px}.bars div{flex:1;height:100%;display:flex;align-items:flex-end;position:relative}.bars i{display:block;width:100%;background:var(--fill)}.bars span{position:absolute;top:100%;left:0;font-size:13px;color:var(--soft);padding-top:4px}</style>
+<section class="band" id="sources"><h2>Sources</h2><div class="src"><div><h3>StrongDM</h3><ul><li><a href="https://factory.strongdm.ai/">Software Factories and the Agentic Moment</a> <span class="soft">6 Feb 2026</span></li><li><a href="https://factory.strongdm.ai/techniques/dtu">Digital Twin Universe</a> <span class="soft">undated</span></li><li><a href="https://github.com/strongdm/attractor">Attractor specifications</a> <span class="soft">last commit 17 Mar 2026</span></li><li><a href="https://factory.strongdm.ai/products/attractor">Attractor implementations list</a> <span class="soft">undated</span></li><li><a href="https://simonwillison.net/2026/Feb/7/software-factory/">Simon Willison on StrongDM’s factory</a> <span class="soft">7 Feb 2026</span></li><li><a href="https://www.globenewswire.com/news-release/2026/03/05/3250113/0/en/Delinea-Completes-StrongDM-Acquisition-to-Secure-AI-Agents-with-Continuous-Identity-Authorization.html">Delinea completes StrongDM acquisition</a> <span class="soft">5 Mar 2026</span></li><li><a href="https://www.sean-weldon.com/blog/2026-12-01-stop-building-software-factories-justin-mccarthy-diffusion">Notes on McCarthy’s “Stop Building Software Factories”, by Sean Weldon, AI-assisted</a> <span class="soft">1 Dec 2026</span></li></ul></div><div><h3>Fabro</h3><ul><li><a href="https://github.com/fabro-sh/fabro">Repository</a> <span class="soft">read at a5cf0f8, 31 Dec 2026</span></li><li><a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/getting-started/quick-start.mdx">Quick start</a> <span class="soft">31 Dec 2026</span></li><li><a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/reference/dot-language.mdx">Workflow language</a> <span class="soft">31 Dec 2026</span></li><li><a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/execution/run-configuration.mdx">Run configuration</a> <span class="soft">31 Dec 2026</span></li><li><a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/integrations/github.mdx">GitHub integration</a> <span class="soft">31 Dec 2026</span></li><li><a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/administration/server-configuration.mdx">Server configuration</a> <span class="soft">31 Dec 2026</span></li><li><a href="https://github.com/fabro-sh/fabro/blob/main/docs/public/administration/security.mdx">Security</a> <span class="soft">31 Dec 2026</span></li></ul></div><div><h3>OpenAI and Symphony</h3><ul><li><a href="https://openai.com/index/harness-engineering/">Harness engineering</a> <span class="soft">11 Feb 2026</span></li><li><a href="https://openai.com/index/open-source-codex-orchestration-symphony/">Symphony announcement</a> <span class="soft">27 Apr 2026</span></li><li><a href="https://github.com/openai/symphony">Symphony repository</a> <span class="soft">read at be10a1b, 15 Sep 2026</span></li><li><a href="https://github.com/openai/symphony/blob/main/elixir/README.md">Reference implementation README</a> <span class="soft">15 Sep 2026</span></li><li><a href="https://github.com/openai/symphony/blob/main/elixir/lib/symphony_elixir/cli.ex">Start-up flag in code</a> <span class="soft">15 Sep 2026</span></li><li><a href="https://latent.space/p/harness-eng">Latent Space interview with Lopopolo</a> <span class="soft">7 Apr 2026</span></li><li><a href="https://latent.space/wiki/ryan-lopopolo/">Latent Space profile of Lopopolo</a> <span class="soft">Sep 2026</span></li><li><a href="https://github.com/Automattic/symphony">Automattic fork</a> <span class="soft">1 Jul 2026</span></li><li><a href="https://www.martinfowler.com/articles/exploring-gen-ai/harness-engineering-memo.html">Birgitta Böckeler’s commentary</a> <span class="soft">17 Feb 2026</span></li></ul></div><div><h3>Gas Town and Gas City</h3><ul><li><a href="https://github.com/gastownhall/gastown">Gas Town repository</a> <span class="soft">17 Dec 2026</span></li><li><a href="https://github.com/gastownhall/gascity">Gas City repository</a> <span class="soft">read at 7432008, 1 Jan 2027</span></li><li><a href="https://github.com/gastownhall/gascity-packs/blob/main/gascity/README.md">Gas City pack</a> <span class="soft">22 Dec 2026</span></li><li><a href="https://github.com/gastownhall/gascity/blob/main/docs/reference/config.md">Configuration reference</a> <span class="soft">1 Jan 2027</span></li><li><a href="https://github.com/gastownhall/gascity/blob/main/docs/reference/specs/formula-spec-v2.md">Formula specification</a> <span class="soft">1 Jan 2027</span></li><li><a href="https://latent.space/wiki/steve-yegge/">Latent Space profile of Yegge</a> <span class="soft">2026</span></li><li><a href="https://www.dolthub.com/blog/2026-03-24-a-week-in-gas-town">A week in Gas Town, by Tim Sehn</a> <span class="soft">24 Mar 2026</span></li><li><a href="https://maggieappleton.com/gastown">Maggie Appleton on Gas Town</a> <span class="soft">Jan 2026</span></li><li><a href="https://www.neura.market/news/gas-town-llm-credits-user-complaint-github-issue">Report on the LLM credits complaint</a> <span class="soft">Apr 2026</span></li></ul></div><div><h3>Trycycle and Kilroy</h3><ul><li><a href="https://github.com/danshapiro/trycycle">Trycycle repository</a> <span class="soft">read at eb25b51, 30 Jun 2026</span></li><li><a href="https://github.com/danshapiro/trycycle/blob/main/SKILL.md">Trycycle skill file</a> <span class="soft">30 Jun 2026</span></li><li><a href="https://github.com/danshapiro/kilroy">Kilroy repository</a> <span class="soft">27 Apr 2026</span></li><li><a href="https://github.com/danshapiro/kilroy/blob/main/docs/plans/2026-04-24-kilroy-fixes-from-feedback.md">Kilroy fixes from feedback</a> <span class="soft">24 Apr 2026</span></li><li><a href="https://www.oreilly.com/radar/dark-factories-rise-of-the-trycycle/">Rise of the Trycycle</a> <span class="soft">21 Apr 2026</span></li></ul></div><div><h3>Vercel</h3><ul><li><a href="https://vercel.com/blog/building-a-software-factory-for-ai-sdk">Building a software factory for AI SDK</a> <span class="soft">12 Aug 2026</span></li><li><a href="https://github.com/vercel-labs/eve-software-factory-template">Foreman template</a> <span class="soft">read at 2e26691, 24 Nov 2026</span></li><li><a href="https://github.com/vercel-labs/eve-software-factory-template/blob/main/.github/ARCHITECTURE.md">Foreman architecture and risks</a> <span class="soft">24 Nov 2026</span></li><li><a href="https://vercel.com/kb/guide/eve-software-factory.md">Foreman guide</a> <span class="soft">11 Dec 2026</span></li><li><a href="https://github.com/vercel/ai">AI SDK commit history</a> <span class="soft">counted 1 Jan 2027</span></li><li><a href="https://github.com/vercel/ai/pull/22504">Pull request 22504</a> <span class="soft">Oct 2026</span></li></ul></div><div><h3>Wider evidence</h3><ul><li><a href="https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md">Dex Horthy, Why Software Factories Fail</a> <span class="soft">Jul 2026, file updated 15 Oct 2026</span></li><li><a href="https://www.deeplearning.ai/the-batch/from-agents-to-factories-the-rise-of-automated-software-factories-and-the-problem-of-human-review/">The Batch on automated software factories</a> <span class="soft">28 Dec 2026</span></li><li><a href="https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory">The Pragmatic Engineer, What is a software factory?</a> <span class="soft">2026</span></li><li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">GitHub, About protected branches</a> <span class="soft">current</span></li></ul></div></div></section>
+<script>{
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
+const heads=all('#cmp thead th').map(t=>t.textContent);
+all('#cmp tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=heads[i]));
+const draw=()=>{
+  const on=all('#ctl input:checked').map(x=>x.value),k=$('sort').value,body=$('cmp').tBodies[0];
+  const rows=[...body.rows].sort((a,b)=>k==='i'?a.dataset.i-b.dataset.i:b.dataset[k]-a.dataset[k]);
+  let n=0;
+  rows.forEach(r=>{r.hidden=!on.every(f=>r.dataset[f]==='1');n+=!r.hidden;body.append(r)});
+  $('none').hidden=n>0;
+};
+$('ctl').addEventListener('change',draw);
+const copy=async(t,done)=>{try{await navigator.clipboard.writeText(t);done('Copied')}catch{done('Copy failed. Select the text instead.')}};
+const file=i=>{const c=$(i);return '--- FILE: '+c.closest('.code').querySelector('b').textContent+' ---\n'+c.textContent};
+const brief=k=>[$('rules').textContent,$('foundation-run').textContent,...['check-sh','check-yml','guard-yml','holdout-yml'].map(file),$('run-'+k).textContent,...(k==='a'?['fab-dot','fab-toml','fab-disp'].map(file):[])].join('\n\n');
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');
+  if(!b)return;
+  if(b.dataset.copy)copy($(b.dataset.copy).textContent,m=>{b.textContent=m;setTimeout(()=>b.textContent='Copy',1800)});
+  if(b.dataset.brief)copy(brief(b.dataset.brief),m=>b.nextElementSibling.textContent=m);
+});
+const show=()=>{const d=location.hash&&document.querySelector(location.hash);if(d&&d.tagName==='DETAILS')d.open=true};
+addEventListener('hashchange',show);show();
+}</script></body></html>
